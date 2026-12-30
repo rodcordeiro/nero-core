@@ -1,0 +1,11 @@
+# Knowledge Repo único por instância e concorrência coordenada
+
+**Status**: Accepted
+
+**Problem**: Vários consumidores remotos poderão consultar e modificar o mesmo Corpus. As operações hoje incidem sobre Markdown canônico, índice SQLite derivado e worktree Git do Knowledge Repo configurado, o que introduz riscos de concorrência quando chamadas se sobrepõem.
+
+**Options**: (1) um Knowledge Repo compartilhado por instância ou múltiplos por consumidor; (2) serializar toda operação ou permitir leituras concorrentes com coordenação de mutações.
+
+**Decision**: Cada Nero Instance atende exatamente um Knowledge Repo configurado pelo operador, compartilhado entre consumidores autorizados do mesmo proprietário. Permitir leituras concorrentes e coordenar as mutações para preservar consistência entre Markdown, índice e worktree. Preservar a separação entre o Corpus canônico e o índice derivado, bem como a finalização de lote stateless do ADR 0008.
+
+**Consequences**: O modelo permanece simples e compatível com o Schema e a configuração de root atuais, mas não fornece isolamento multi-tenant. Operações de mutação terão de considerar interferência entre consumidores; a granularidade de coordenação, semântica de conflitos, política de retries e comportamento de leitura durante manutenção ainda serão detalhados. Acesso ao Corpus é compartilhado; permissões operacionais continuam distintas por consumidor.
