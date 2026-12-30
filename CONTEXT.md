@@ -28,6 +28,14 @@ _Avoid_: sample domain data, demo projects with real names
 
 ### Boundaries
 
+**Nero Instance**:
+An independently operated Core serving exactly one configured Knowledge Repo shared by its authorized consumers.
+_Avoid_: per-request Knowledge Repo, tenant (for the current single-owner model)
+
+**Remote Consumer**:
+An owner-controlled agent or application authorized to use a Nero Instance remotely. Each consumer may have different permissions; sharing the Corpus does not imply unrestricted access.
+_Avoid_: anonymous client, independent tenant
+
 **Schema**:
 The fixed layout and document types for a Knowledge Repo (`global/`, `domains/`, `projects/`, frontmatter, promotion rules). Versioned only in Nero.
 _Avoid_: flexible layout, per-user structure, schema-in-knowledge-repo
