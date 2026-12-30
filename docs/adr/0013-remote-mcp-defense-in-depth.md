@@ -1,0 +1,11 @@
+# Hardening e defesa em profundidade do MCP remoto
+
+**Status**: Accepted
+
+**Problem**: Um MCP público autenticado continua exposto a abuso de recursos, falsificação de metadados de tráfego, operações Git indevidas, vazamentos de dados e vulnerabilidades do processo. O token de consumidor não substitui controles independentes.
+
+**Options**: (1) depender apenas da autenticação e do proxy; (2) aplicar controles complementares no perímetro, Core, execução e isolamento do processo.
+
+**Decision**: Aplicar rate limiting por IP no Traefik e por consumidor autenticado no Core. Limites configuráveis de payload, requisições concorrentes, fila e tamanho dos resultados; timeouts e cancelamento seguro conforme ADR 0010. Validar host e origem contra allowlists; ausência de Origin é admitida para consumidores nativos autenticados; aceitar informações encaminhadas somente do proxy confiável explicitamente identificado, nunca de um cliente arbitrário. A decisão de tráfego (D35) foi selecionada pelo operador, que solicitou esclarecimento e poderá revisá-la na próxima rodada. Executar o container como usuário não-root, filesystem base read-only, capabilities removidas e somente volumes necessários. Git remoto continua opt-in; restringir remote e branch a destinos autorizados pelo operador, com credencial Git dedicada de privilégio mínimo. Fornecer segredos operacionais por arquivos montados e protegidos, fora do Git e do Compose versionado. Preservar e reforçar compliance, impedir exposição de conteúdo sensível e sanitizar respostas e erros. Bloquear novas chamadas de tools se auditoria obrigatória estiver indisponível, sem misturar health checks com essa superfície (ADR 0011).
+
+**Consequences**: A publicação requer configuração explícita e validação de todos os controles em conjunto. A fronteira do proxy não autoriza tools; scopes e restrições globais continuam obrigatórios. Os limites e timeouts devem proteger disponibilidade sem quebrar operações legítimas. A falha de auditoria prioriza segurança sobre disponibilidade. A implantação deve verificar confinamento de paths e symlinks em Linux e impedir acesso ao Security Store e arquivos de configuração por tools de conhecimento. Valores operacionais, configuração de proxy, observabilidade, recuperação e testes serão especificados separadamente.
