@@ -70,6 +70,10 @@ _Avoid_: Kit, Core, README of Nero
 
 ### Compliance
 
+**Audit Event**:
+A record of a tool invocation or security-relevant action that identifies its actor when known, the operation and its outcome without disclosing credentials or sensitive Corpus content.
+_Avoid_: request dump, debug trace, raw payload
+
 **Clean Genesis**:
 The rule that Nero’s first shared commit contains only Core + Kit + Scaffold, with no employer brand names, packages, feeds, pipelines, or Corpus blobs in git history.
 _Avoid_: commit-then-purge, filter-repo-after-share
