@@ -1,0 +1,11 @@
+# Ciclo de vida das credenciais e Security Store
+
+**Status**: Accepted
+
+**Problem**: O Core remoto necessita identificar consumidores, controlar seus scopes e revogar credenciais sem expor segredos. O índice de conhecimento SQLite é derivado e reconstruível; não deve abrigar registros de segurança duráveis.
+
+**Options**: (1) configuração externa estática; (2) SQLite dedicado gerenciado por CLI local; (3) banco externo ou serviço administrativo remoto.
+
+**Decision**: Utilizar SQLite dedicado e persistente como Security Store, independente do índice derivado e do Knowledge Repo. O operador provisiona consumidores, scopes e credenciais por CLI administrativa local na VPS; não haverá endpoints públicos de gerenciamento. Gerar tokens aleatórios de alta entropia, exibir o segredo uma única vez e persistir apenas seu hash seguro e metadados de verificação. Expiração obrigatória, com padrão configurável de 90 dias. Revogação e mudanças de permissões devem vigorar na próxima requisição, sem reiniciar o Core. Permitir rotação com sobreposição temporária e limitada de credenciais do mesmo consumidor.
+
+**Consequences**: Reindexar o conhecimento não altera identidades, scopes ou revogações. A perda do Security Store exige recuperação independente do Corpus. CLI e serviço deverão coordenar seu acesso ao armazenamento e validar credenciais atualizadas em cada requisição. A operação do proprietário inclui proteger a persistência, criar backups seguros e distribuir tokens sem registrá-los em logs ou no Git. A duração máxima da sobreposição, política de recuperação e detalhes do armazenamento permanecem em definição.
