@@ -36,6 +36,14 @@ _Avoid_: per-request Knowledge Repo, tenant (for the current single-owner model)
 An owner-controlled agent or application authorized to use a Nero Instance remotely. Each consumer may have different permissions; sharing the Corpus does not imply unrestricted access.
 _Avoid_: anonymous client, independent tenant
 
+**Consumer Credential**:
+A secret presented by a Remote Consumer to establish its identity. Credentials are distinct between consumers; possession does not confer permissions beyond those granted to the identified consumer.
+_Avoid_: shared master token, git credential
+
+**Scope**:
+A named permission authorizing a class of operations for a Remote Consumer. Sharing a Corpus or authenticating successfully does not imply possession of a Scope.
+_Avoid_: user role, write mode, implied admin access
+
 **Schema**:
 The fixed layout and document types for a Knowledge Repo (`global/`, `domains/`, `projects/`, frontmatter, promotion rules). Versioned only in Nero.
 _Avoid_: flexible layout, per-user structure, schema-in-knowledge-repo
