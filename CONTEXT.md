@@ -44,6 +44,14 @@ _Avoid_: shared master token, git credential
 A named permission authorizing a class of operations for a Remote Consumer. Sharing a Corpus or authenticating successfully does not imply possession of a Scope.
 _Avoid_: user role, write mode, implied admin access
 
+**Security Store**:
+The durable operational record of Remote Consumers, their Scopes, credential verification data and credential lifecycle. It is independent of the Corpus and survives index rebuilds.
+_Avoid_: knowledge index, Knowledge Repo, token vault (recoverable secrets)
+
+**Credential Rotation**:
+The replacement of a Consumer Credential with another for the same Remote Consumer, allowing a bounded overlap before the old credential ceases to be valid.
+_Avoid_: creating a new consumer, permanent parallel credentials
+
 **Schema**:
 The fixed layout and document types for a Knowledge Repo (`global/`, `domains/`, `projects/`, frontmatter, promotion rules). Versioned only in Nero.
 _Avoid_: flexible layout, per-user structure, schema-in-knowledge-repo
