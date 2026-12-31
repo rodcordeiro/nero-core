@@ -28,6 +28,30 @@ _Avoid_: sample domain data, demo projects with real names
 
 ### Boundaries
 
+**Nero Instance**:
+An independently operated Core serving exactly one configured Knowledge Repo shared by its authorized consumers.
+_Avoid_: per-request Knowledge Repo, tenant (for the current single-owner model)
+
+**Remote Consumer**:
+An owner-controlled agent or application authorized to use a Nero Instance remotely. Each consumer may have different permissions; sharing the Corpus does not imply unrestricted access.
+_Avoid_: anonymous client, independent tenant
+
+**Consumer Credential**:
+A secret presented by a Remote Consumer to establish its identity. Credentials are distinct between consumers; possession does not confer permissions beyond those granted to the identified consumer.
+_Avoid_: shared master token, git credential
+
+**Scope**:
+A named permission authorizing a class of operations for a Remote Consumer. Sharing a Corpus or authenticating successfully does not imply possession of a Scope.
+_Avoid_: user role, write mode, implied admin access
+
+**Security Store**:
+The durable operational record of Remote Consumers, their Scopes, credential verification data and credential lifecycle. It is independent of the Corpus and survives index rebuilds.
+_Avoid_: knowledge index, Knowledge Repo, token vault (recoverable secrets)
+
+**Credential Rotation**:
+The replacement of a Consumer Credential with another for the same Remote Consumer, allowing a bounded overlap before the old credential ceases to be valid.
+_Avoid_: creating a new consumer, permanent parallel credentials
+
 **Schema**:
 The fixed layout and document types for a Knowledge Repo (`global/`, `domains/`, `projects/`, frontmatter, promotion rules). Versioned only in Nero.
 _Avoid_: flexible layout, per-user structure, schema-in-knowledge-repo
@@ -44,7 +68,15 @@ _Avoid_: plugin inside Core, schema extension, role pack shipped in Nero, COG-st
 The set of domain Markdown documents (projects, decisions, business rules, snapshots, troubleshooting) inside a Knowledge Repo.
 _Avoid_: Kit, Core, README of Nero
 
+**Document Revision**:
+An identifier of the version of a knowledge document observed by a consumer. Remote updates require the expected revision to match the current document so that stale edits cannot silently overwrite newer knowledge.
+_Avoid_: MCP session ID, Git commit ID (not necessarily a document revision), index version
+
 ### Compliance
+
+**Audit Event**:
+A record of a tool invocation or security-relevant action that identifies its actor when known, the operation and its outcome without disclosing credentials or sensitive Corpus content.
+_Avoid_: request dump, debug trace, raw payload
 
 **Clean Genesis**:
 The rule that Nero’s first shared commit contains only Core + Kit + Scaffold, with no employer brand names, packages, feeds, pipelines, or Corpus blobs in git history.
