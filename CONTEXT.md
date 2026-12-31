@@ -68,6 +68,10 @@ _Avoid_: plugin inside Core, schema extension, role pack shipped in Nero, COG-st
 The set of domain Markdown documents (projects, decisions, business rules, snapshots, troubleshooting) inside a Knowledge Repo.
 _Avoid_: Kit, Core, README of Nero
 
+**Document Revision**:
+An identifier of the version of a knowledge document observed by a consumer. Remote updates require the expected revision to match the current document so that stale edits cannot silently overwrite newer knowledge.
+_Avoid_: MCP session ID, Git commit ID (not necessarily a document revision), index version
+
 ### Compliance
 
 **Audit Event**:
